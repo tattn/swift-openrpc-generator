@@ -12,8 +12,8 @@
 class SwiftOpenrpcGenerator < Formula
   desc "Generate Swift JSON-RPC client code from OpenRPC documents"
   homepage "https://github.com/tattn/swift-openrpc-generator"
-  url "https://github.com/tattn/swift-openrpc-generator/releases/download/v1.0.3/swift-openrpc-generator-v1.0.3-macos.tar.gz"
-  sha256 "c1cb5ce3e24b6af2eb1ac0eea24df7b9cd7e06d499285a3115081ab77ab191be"
+  url "https://github.com/tattn/swift-openrpc-generator/releases/download/v1.0.4/swift-openrpc-generator-v1.0.4-macos.tar.gz"
+  sha256 "7e75adc21c98f6fd8482e1bef31b695c2e83b3a3af2e23dd57e2258e48ad5a25"
   license "Apache-2.0"
 
   head do
