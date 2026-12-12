@@ -48,7 +48,7 @@ The generated code is self-contained with no external dependencies. Add the outp
 | `<Base>Notification.swift` | Server-to-client notifications as one shared enum; only emitted when the document declares some |
 | `<Base>Client.swift` | The client (protocol + struct) with one `async throws` function per method |
 | `<Base>Server.swift` | The server: a `<Base>Handler` protocol your app implements, plus a transport-agnostic dispatcher |
-| `JSONRPCRuntime.swift` | The JSON-RPC 2.0 runtime: envelopes, transports, `JSONValue`, and so on |
+| `JSONRPCRuntime.swift` | The JSON-RPC 2.0 runtime: envelopes, `JSONValue`, and so on, plus the transports when the client is generated |
 
 ### Using the generated client
 

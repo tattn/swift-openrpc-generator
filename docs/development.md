@@ -19,7 +19,7 @@ $ ./scripts/e2e-check.sh                             # end-to-end check (generat
   - `OpenRPCDocument.swift` / `JSONSchema.swift` / `JSONValue.swift` — parsing the OpenRPC document and its JSON Schema subset
   - `CodegenContext.swift` — semantic resolution: schemas and methods become Swift declarations (`ModelDecl` / `MethodDecl`), including type-name allocation and synthesis of inline types
   - `ModelsRenderer.swift` / `ClientRenderer.swift` / `ServerRenderer.swift` / `RenderHelpers.swift` — pure string rendering of the resolved declarations
-  - `RuntimeTemplate.swift` — the JSON-RPC 2.0 runtime emitted verbatim into the generated output
+  - `RuntimeTemplate.swift` — the JSON-RPC 2.0 runtime emitted into the generated output, in sections so the client-only parts are left out when no client is generated
   - `Generator.swift` — orchestration and public API (`OpenRPCSwiftGenerator`)
 - `Sources/swift-openrpc-generator` — the CLI entry point (uses [swift-argument-parser](https://github.com/apple/swift-argument-parser))
 - `Tests/OpenRPCGeneratorKitTests` — unit tests (Swift Testing)
@@ -56,7 +56,8 @@ $ ./scripts/e2e-check.sh                             # end-to-end check (generat
 3. The renderers turn declarations into four files: models (including the
    shared error enum), client (protocol + struct), server (handler protocol +
    transport-agnostic dispatcher), and the runtime template. `--components`
-   selects client and/or server; models and the runtime are always emitted.
+   selects client and/or server; models and the runtime are always emitted,
+   and the runtime leaves out its client-only parts without the client.
 
 Behavioral notes:
 

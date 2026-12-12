@@ -192,6 +192,33 @@ import Testing
         )
     }
 
+    @Test("The runtime carries its client-only parts only with the client")
+    func runtimeFollowsComponents() throws {
+        let json = """
+            {
+              "openrpc": "1.3.2",
+              "info": { "title": "Minimal", "version": "1.0.0" },
+              "methods": [
+                { "name": "ping", "params": [] }
+              ]
+            }
+            """
+        let clientTypes = [
+            "JSONRPCClient", "JSONRPCTransport", "JSONRPCBatcher", "JSONRPCConnection", "import Synchronization",
+        ]
+        let serverOnly = try runtime(json, components: [.server])
+        #expect(clientTypes.allSatisfy { !serverOnly.contains($0) })
+        #expect(serverOnly.contains("enum JSONRPCServer"))
+
+        let clientOnly = try runtime(json, components: [.client])
+        #expect(clientTypes.allSatisfy(clientOnly.contains))
+    }
+
+    private func runtime(_ json: String, components: Set<GeneratedComponent>) throws -> String {
+        let output = try generate(json, options: GeneratorOptions(components: components))
+        return try #require(output.files.first { $0.name == "JSONRPCRuntime.swift" }).contents
+    }
+
     @Test("Well-known string formats map to Foundation types")
     func stringFormatMapping() throws {
         let output = try generate(

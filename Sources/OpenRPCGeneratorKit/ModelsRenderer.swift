@@ -3,6 +3,8 @@ import Foundation
 /// Renders model declarations as Swift source code.
 struct ModelsRenderer {
     let access: AccessLevel
+    /// Whether a client is generated alongside, so its runtime types can be referenced.
+    let hasClient: Bool
 
     func render(decls: [ModelDecl], header: String) -> String {
         var sections: [String] = [header, "import Foundation"]
@@ -31,7 +33,9 @@ struct ModelsRenderer {
         var lines: [String] = []
         lines.append("/// Errors declared in the OpenRPC document, mapped by error code.")
         lines.append("/// Clients catch these; handlers can throw them via the static factories.")
-        lines.append("/// Undeclared codes surface as `JSONRPCError.server`.")
+        if hasClient {
+            lines.append("/// Undeclared codes surface as `JSONRPCError.server`.")
+        }
         lines.append("\(access.prefix)enum \(name): JSONRPCErrorConvertible, Hashable, Sendable {")
         for error in errors {
             lines.append("    /// \(error.message) (code \(error.code))")
